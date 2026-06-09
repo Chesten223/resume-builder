@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Developer Resume Builder — Free Online CV Generator</title>
+<meta name="description" content="Free developer resume/CV builder. Create professional resumes with live preview, multiple templates, and PDF export. No signup required.">
+<meta property="og:title" content="Developer Resume Builder — Free Online CV Generator">
+<meta property="og:description" content="Build professional developer resumes with live preview, multiple templates, color themes, and instant PDF export.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://resume-builder.c223.pages.dev">
+<meta property="og:image" content="https://resume-builder.c223.pages.dev/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Developer Resume Builder — Free Online CV Generator">
+<meta name="twitter:description" content="Free developer resume builder with live preview and PDF export.">
+<link rel="canonical" href="https://resume-builder.c223.pages.dev">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Developer Resume Builder",
+  "description": "Free online developer resume/CV generator with live preview, multiple templates, and PDF export.",
+  "url": "https://resume-builder.c223.pages.dev",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "browserRequirements": "Requires JavaScript"
+}
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0d1117;--surface:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--accent-bg:rgba(88,166,255,.1);--radius:8px;--font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{font-weight:600;line-height:1.3}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:100;background:rgba(13,17,23,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:.75rem 2rem;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-size:1.15rem;font-weight:700;color:var(--text)}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:1.5rem;font-size:.9rem}
+.nav-links a{color:var(--muted)}
+.nav-links a:hover{color:var(--text)}
+
+/* Hero */
+.hero{text-align:center;padding:4rem 2rem 2rem;max-width:800px;margin:0 auto}
+.hero h1{font-size:2.5rem;margin-bottom:.75rem}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted);font-size:1.1rem;max-width:600px;margin:0 auto 2rem}
+.hero-cta{display:inline-flex;align-items:center;gap:.5rem;background:var(--accent);color:#0d1117;font-weight:600;padding:.75rem 2rem;border-radius:var(--radius);border:none;cursor:pointer;font-size:1rem}
+.hero-cta:hover{opacity:.9;text-decoration:none}
+
+/* Features */
+.features{max-width:1100px;margin:0 auto;padding:3rem 2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
+.feat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem;transition:border-color .2s}
+.feat-card:hover{border-color:var(--accent)}
+.feat-icon{font-size:1.8rem;margin-bottom:.75rem}
+.feat-card h3{font-size:1.05rem;margin-bottom:.5rem}
+.feat-card p{color:var(--muted);font-size:.9rem}
+
+/* Builder */
+.builder{max-width:1400px;margin:0 auto;padding:2rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+@media(max-width:900px){.builder{grid-template-columns:1fr}}
+
+/* Form */
+.form-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;position:sticky;top:70px;max-height:calc(100vh - 90px);overflow-y:auto}
+.form-panel::-webkit-scrollbar{width:6px}
+.form-panel::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+.form-title{font-size:1.25rem;margin-bottom:1.25rem;display:flex;align-items:center;justify-content:space-between}
+.section{margin-bottom:1.5rem}
+.section-header{font-size:1rem;font-weight:600;margin-bottom:.75rem;color:var(--accent);display:flex;align-items:center;gap:.5rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:.75rem}
+.form-row.full{grid-template-columns:1fr}
+label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:.25rem}
+input,textarea,select{width:100%;padding:.55rem .75rem;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:.9rem;font-family:var(--font)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent)}
+textarea{resize:vertical;min-height:60px}
+.btn{display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .85rem;border-radius:6px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:.82rem;cursor:pointer;font-family:var(--font)}
+.btn:hover{border-color:var(--accent);background:var(--accent-bg)}
+.btn-accent{background:var(--accent);color:#0d1117;border-color:var(--accent);font-weight:600}
+.btn-accent:hover{opacity:.85}
+.btn-danger{color:#f85149}
+.btn-danger:hover{border-color:#f85149;background:rgba(248,81,73,.1)}
+.btn-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+
+/* Repeater items */
+.repeater-item{background:rgba(13,17,23,.5);border:1px solid var(--border);border-radius:6px;padding:.85rem;margin-bottom:.75rem;position:relative}
+.repeater-item .remove-btn{position:absolute;top:.5rem;right:.5rem;background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.1rem;line-height:1}
+.repeater-item .remove-btn:hover{color:#f85149}
+
+/* Tags */
+.tags-input{display:flex;flex-wrap:wrap;gap:.35rem;padding:.4rem;background:var(--bg);border:1px solid var(--border);border-radius:6px;min-height:38px;align-items:center}
+.tags-input:focus-within{border-color:var(--accent)}
+.tags-input input{border:none;background:none;outline:none;flex:1;min-width:80px;padding:.2rem .4rem;font-size:.9rem;color:var(--text)}
+.tag{display:inline-flex;align-items:center;gap:.25rem;background:var(--accent-bg);color:var(--accent);padding:.15rem .55rem;border-radius:4px;font-size:.8rem;font-weight:500}
+.tag button{background:none;border:none;color:var(--accent);cursor:pointer;font-size:.85rem;line-height:1;padding:0}
+
+/* Template selector */
+.template-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:1rem}
+.template-opt{padding:.6rem;background:var(--bg);border:2px solid var(--border);border-radius:6px;cursor:pointer;text-align:center;font-size:.78rem;transition:border-color .2s}
+.template-opt.active{border-color:var(--accent);background:var(--accent-bg)}
+.template-opt:hover{border-color:var(--accent)}
+
+/* Color picker */
+.color-grid{display:flex;gap:.5rem;margin-bottom:1rem}
+.color-opt{width:32px;height:32px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:border-color .2s,transform .15s}
+.color-opt.active{border-color:var(--text);transform:scale(1.15)}
+.color-opt:hover{transform:scale(1.1)}
+
+/* Preview */
+.preview-panel{position:sticky;top:70px}
+.preview-controls{display:flex;gap:.5rem;margin-bottom:1rem;flex-wrap:wrap}
+.preview-frame{background:#fff;color:#1a1a1a;border-radius:var(--radius);overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.4);aspect-ratio:8.5/11;width:100%;position:relative}
+.preview-scroll{width:100%;height:100%;overflow-y:auto;padding:2rem;font-size:11px;line-height:1.5}
+.preview-scroll::-webkit-scrollbar{width:4px}
+.preview-scroll::-webkit-scrollbar-thumb{background:#ccc;border-radius:2px}
+
+/* Preview resume styles */
+.resume-header{text-align:center;margin-bottom:1rem;padding-bottom:.75rem;border-bottom:2px solid var(--accent)}
+.resume-name{font-size:1.6rem;font-weight:700;color:#1a1a1a;margin-bottom:.15rem}
+.resume-title-text{font-size:1rem;color:var(--accent);margin-bottom:.5rem}
+.resume-contacts{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem 1rem;font-size:.85rem;color:#555}
+.resume-contacts a{color:var(--accent)}
+.resume-section{margin-bottom:.85rem}
+.resume-section-title{font-size:.95rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border-bottom:1px solid #ddd;padding-bottom:.2rem;margin-bottom:.5rem}
+.resume-summary{font-size:.88rem;color:#333;margin-bottom:.5rem}
+.resume-entry{margin-bottom:.6rem}
+.resume-entry-header{display:flex;justify-content:space-between;align-items:baseline}
+.resume-entry-role{font-weight:600;color:#1a1a1a;font-size:.92rem}
+.resume-entry-company{font-weight:500;color:#333;font-size:.88rem}
+.resume-entry-date{font-size:.8rem;color:#777;white-space:nowrap}
+.resume-entry-desc{font-size:.84rem;color:#444;margin-top:.15rem}
+.resume-skills-list{display:flex;flex-wrap:wrap;gap:.35rem}
+.resume-skill-tag{background:var(--accent-bg);color:var(--accent);padding:.1rem .5rem;border-radius:3px;font-size:.8rem;font-weight:500}
+.resume-project-name{font-weight:600;color:#1a1a1a;font-size:.9rem}
+.resume-project-name a{color:var(--accent);font-weight:500}
+.resume-project-tech{font-size:.78rem;color:var(--accent);margin-top:.1rem}
+.resume-cert{font-size:.88rem;color:#333}
+
+/* Classic two-col preview */
+.preview-classic .resume-body{display:grid;grid-template-columns:180px 1fr;gap:1.25rem}
+.preview-classic .resume-sidebar .resume-section-title{font-size:.82rem}
+.preview-classic .resume-sidebar{font-size:.82rem}
+
+/* Compact preview */
+.preview-compact .resume-name{font-size:1.3rem}
+.preview-compact .resume-section{margin-bottom:.5rem}
+.preview-compact .resume-entry{margin-bottom:.35rem}
+
+/* FAQ */
+.faq{max-width:800px;margin:0 auto;padding:3rem 2rem}
+.faq h2{text-align:center;font-size:1.5rem;margin-bottom:2rem}
+.faq-item{border:1px solid var(--border);border-radius:var(--radius);margin-bottom:.75rem;overflow:hidden}
+.faq-q{padding:1rem 1.25rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:500;background:var(--surface)}
+.faq-q:hover{color:var(--accent)}
+.faq-a{padding:0 1.25rem 1rem;color:var(--muted);font-size:.92rem;display:none}
+.faq-item.open .faq-a{display:block}
+.faq-q::after{content:'+';font-size:1.2rem;transition:transform .2s}
+.faq-item.open .faq-q::after{content:'−'}
+
+/* Email widget */
+.email-widget{max-width:600px;margin:0 auto;padding:3rem 2rem;text-align:center}
+.email-widget h2{font-size:1.5rem;margin-bottom:.5rem}
+.email-widget p{color:var(--muted);margin-bottom:1.25rem}
+.email-form{display:flex;gap:.5rem;max-width:440px;margin:0 auto}
+.email-form input{flex:1}
+.email-form button{white-space:nowrap}
+
+/* Footer */
+.footer{text-align:center;padding:2rem;border-top:1px solid var(--border);color:var(--muted);font-size:.85rem;margin-top:2rem}
+.footer-links{display:flex;justify-content:center;gap:1.5rem;margin-bottom:.75rem}
+
+/* Print */
+@media print{
+  body *{visibility:hidden}
+  .preview-frame,.preview-frame *{visibility:visible}
+  .preview-frame{position:fixed;left:0;top:0;width:100%;height:100%;box-shadow:none;border-radius:0;overflow:visible}
+  .preview-scroll{overflow:visible;height:auto;aspect-ratio:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="nav">
+  <a href="/" class="nav-logo"><span>Dev</span>Resume</a>
+  <div class="nav-links">
+    <a href="#builder">Builder</a>
+    <a href="#features">Features</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <h1>Build Your <span>Developer Resume</span> in Minutes</h1>
+  <p>Free, open-source resume builder with live preview, multiple templates, and instant PDF export. No signup required.</p>
+  <a href="#builder" class="hero-cta">▶ Start Building</a>
+</section>
+
+<!-- Features -->
+<section id="features" class="features">
+  <div class="feat-card">
+    <div class="feat-icon">⚡</div>
+    <h3>Live Preview</h3>
+    <p>See your resume update in real-time as you type. No guesswork, no waiting.</p>
+  </div>
+  <div class="feat-card">
+    <div class="feat-icon">🎨</div>
+    <h3>Multiple Templates</h3>
+    <p>Choose from Modern, Classic, and Compact layouts. Switch with one click.</p>
+  </div>
+  <div class="feat-card">
+    <div class="feat-icon">📄</div>
+    <h3>PDF Export</h3>
+    <p>Print to PDF or download as HTML. Share-ready, ATS-friendly output.</p>
+  </div>
+  <div class="feat-card">
+    <div class="feat-icon">💾</div>
+    <h3>Auto Save</h3>
+    <p>Your data stays in your browser. Import and export JSON backups anytime.</p>
+  </div>
+</section>
+
+<!-- Builder -->
+<section id="builder" class="builder">
+  <!-- Form -->
+  <div class="form-panel">
+    <div class="form-title">
+      <span>Edit Resume</span>
+      <div class="btn-row">
+        <button class="btn" onclick="importJSON()">↑ Import</button>
+        <button class="btn" onclick="exportJSON()">↓ Export</button>
+        <button class="btn btn-danger" onclick="clearAll()">✕ Clear</button>
+      </div>
+    </div>
+
+    <!-- Template -->
+    <div class="section">
+      <div class="section-header">📐 Layout Template</div>
+      <div class="template-grid" id="templateGrid">
+        <div class="template-opt active" data-tpl="modern" onclick="setTemplate('modern')">Modern<br><small>Single column</small></div>
+        <div class="template-opt" data-tpl="classic" onclick="setTemplate('classic')">Classic<br><small>Two column</small></div>
+        <div class="template-opt" data-tpl="compact" onclick="setTemplate('compact')">Compact<br><small>Dense</small></div>
+      </div>
+    </div>
+
+    <!-- Accent color -->
+    <div class="section">
+      <div class="section-header">🎨 Color Accent</div>
+      <div class="color-grid" id="colorGrid">
+        <div class="color-opt active" data-color="#58a6ff" style="background:#58a6ff" onclick="setColor('#58a6ff')"></div>
+        <div class="color-opt" data-color="#3fb950" style="background:#3fb950" onclick="setColor('#3fb950')"></div>
+        <div class="color-opt" data-color="#bc8cff" style="background:#bc8cff" onclick="setColor('#bc8cff')"></div>
+        <div class="color-opt" data-color="#f0883e" style="background:#f0883e" onclick="setColor('#f0883e')"></div>
+      </div>
+    </div>
+
+    <!-- Personal Info -->
+    <div class="section">
+      <div class="section-header">👤 Personal Info</div>
+      <div class="form-row">
+        <div><label>Full Name</label><input id="f-name" oninput="update()"></div>
+        <div><label>Job Title</label><input id="f-title" oninput="update()"></div>
+      </div>
+      <div class="form-row">
+        <div><label>Email</label><input id="f-email" type="email" oninput="update()"></div>
+        <div><label>GitHub</label><input id="f-github" placeholder="username or URL" oninput="update()"></div>
+      </div>
+      <div class="form-row">
+        <div><label>LinkedIn</label><input id="f-linkedin" placeholder="username or URL" oninput="update()"></div>
+        <div><label>Website</label><input id="f-website" placeholder="URL" oninput="update()"></div>
+      </div>
+    </div>
+
+    <!-- Summary -->
+    <div class="section">
+      <div class="section-header">📝 Summary</div>
+      <div class="form-row full"><textarea id="f-summary" rows="3" oninput="update()" placeholder="Brief professional summary..."></textarea></div>
+    </div>
+
+    <!-- Experience -->
+    <div class="section">
+      <div class="section-header">💼 Experience</div>
+      <div id="exp-list"></div>
+      <button class="btn" onclick="addExp()">+ Add Experience</button>
+    </div>
+
+    <!-- Education -->
+    <div class="section">
+      <div class="section-header">🎓 Education</div>
+      <div id="edu-list"></div>
+      <button class="btn" onclick="addEdu()">+ Add Education</button>
+    </div>
+
+    <!-- Skills -->
+    <div class="section">
+      <div class="section-header">🛠 Skills</div>
+      <div class="tags-input" id="skills-tags">
+        <input id="skills-input" placeholder="Type and press Enter..." onkeydown="handleSkill(event)">
+      </div>
+    </div>
+
+    <!-- Projects -->
+    <div class="section">
+      <div class="section-header">🚀 Projects</div>
+      <div id="proj-list"></div>
+      <button class="btn" onclick="addProj()">+ Add Project</button>
+    </div>
+
+    <!-- Certifications -->
+    <div class="section">
+      <div class="section-header">📜 Certifications</div>
+      <div id="cert-list"></div>
+      <button class="btn" onclick="addCert()">+ Add Certification</button>
+    </div>
+  </div>
+
+  <!-- Preview -->
+  <div class="preview-panel">
+    <div class="preview-controls">
+      <button class="btn btn-accent" onclick="printPDF()">🖨 Print as PDF</button>
+      <button class="btn" onclick="downloadHTML()">⬇ Download HTML</button>
+    </div>
+    <div class="preview-frame">
+      <div class="preview-scroll" id="preview"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="faq">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item" onclick="this.classList.toggle('open')">
+    <div class="faq-q">Is this really free?</div>
+    <div class="faq-a">Yes, completely free with no signup, no watermarks, no premium tiers. Your data never leaves your browser — everything runs client-side.</div>
+  </div>
+  <div class="faq-item" onclick="this.classList.toggle('open')">
+    <div class="faq-q">How do I export my resume?</div>
+    <div class="faq-a">Click "Print as PDF" to use your browser's built-in PDF printer, or "Download HTML" to get a standalone HTML file you can open and print anywhere.</div>
+  </div>
+  <div class="faq-item" onclick="this.classList.toggle('open')">
+    <div class="faq-q">Will my resume be ATS-friendly?</div>
+    <div class="faq-a">Yes. All templates use clean semantic HTML and proper heading hierarchy. The text-based format ensures ATS parsers can read your resume without issues.</div>
+  </div>
+</section>
+
+<!-- Email Widget -->
+<section class="email-widget">
+  <h2>Get Resume Tips & Updates</h2>
+  <p>Subscribe for developer resume best practices and new template releases.</p>
+  <div class="email-form">
+    <input type="email" id="email-input" placeholder="you@example.com">
+    <button class="btn btn-accent" onclick="subscribeEmail()">Subscribe</button>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-links">
+    <a href="#builder">Builder</a>
+    <a href="#features">Features</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://github.com/Chesten223/resume-builder" target="_blank">GitHub</a>
+  </div>
+  <p>Developer Resume Builder — Free &amp; Open Source</p>
+</footer>
+
+<input type="file" id="import-file" accept=".json" style="display:none" onchange="handleImport(event)">
+
+<script>
+const state = {
+  name:'',title:'',email:'',github:'',linkedin:'',website:'',summary:'',
+  experience:[],education:[],skills:[],projects:[],certifications:[],
+  template:'modern',accent:'#58a6ff'
+};
+let idCounter = 0;
+
+// Helpers
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+function linkify(val, type) {
+  if(!val) return '';
+  const v = val.trim();
+  if(type==='github') return v.includes('//')?v:'https://github.com/'+v;
+  if(type==='linkedin') return v.includes('//')?v:'https://linkedin.com/in/'+v;
+  return v;
+}
+
+// Template
+function setTemplate(t) {
+  state.template = t;
+  document.querySelectorAll('.template-opt').forEach(el => el.classList.toggle('active', el.dataset.tpl===t));
+  save(); update();
+}
+
+// Color
+function setColor(c) {
+  state.accent = c;
+  document.documentElement.style.setProperty('--accent', c);
+  document.documentElement.style.setProperty('--accent-bg', c+'1a');
+  document.querySelectorAll('.color-opt').forEach(el => el.classList.toggle('active', el.dataset.color===c));
+  save(); update();
+}
+
+// Repeater: Experience
+function addExp(d={}) {
+  const id = ++idCounter;
+  state.experience.push({id,...d});
+  renderExpList(); update();
+}
+function removeExp(id) {
+  state.experience = state.experience.filter(e=>e.id!==id);
+  renderExpList(); update();
+}
+function renderExpList() {
+  $('exp-list').innerHTML = state.experience.map(e=>`
+    <div class="repeater-item">
+      <button class="remove-btn" onclick="removeExp(${e.id})">×</button>
+      <div class="form-row"><div><label>Company</label><input value="${esc(e.company||'')}" oninput="updExp(${e.id},'company',this.value)"></div><div><label>Role</label><input value="${esc(e.role||'')}" oninput="updExp(${e.id},'role',this.value)"></div></div>
+      <div class="form-row"><div><label>Start Date</label><input value="${esc(e.startDate||'')}" placeholder="Jan 2023" oninput="updExp(${e.id},'startDate',this.value)"></div><div><label>End Date</label><input value="${esc(e.endDate||'')}" placeholder="Present" oninput="updExp(${e.id},'endDate',this.value)"></div></div>
+      <div class="form-row full"><label>Description</label><textarea rows="2" oninput="updExp(${e.id},'description',this.value)">${esc(e.description||'')}</textarea></div>
+    </div>`).join('');
+}
+function updExp(id,k,v) { state.experience.find(e=>e.id===id)[k]=v; save(); update(); }
+
+// Repeater: Education
+function addEdu(d={}) {
+  const id = ++idCounter;
+  state.education.push({id,...d});
+  renderEduList(); update();
+}
+function removeEdu(id) {
+  state.education = state.education.filter(e=>e.id!==id);
+  renderEduList(); update();
+}
+function renderEduList() {
+  $('edu-list').innerHTML = state.education.map(e=>`
+    <div class="repeater-item">
+      <button class="remove-btn" onclick="removeEdu(${e.id})">×</button>
+      <div class="form-row"><div><label>School</label><input value="${esc(e.school||'')}" oninput="updEdu(${e.id},'school',this.value)"></div><div><label>Degree</label><input value="${esc(e.degree||'')}" oninput="updEdu(${e.id},'degree',this.value)"></div></div>
+      <div class="form-row"><div><label>Dates</label><input value="${esc(e.dates||'')}" placeholder="2019 - 2023" oninput="updEdu(${e.id},'dates',this.value)"></div><div></div></div>
+    </div>`).join('');
+}
+function updEdu(id,k,v) { state.education.find(e=>e.id===id)[k]=v; save(); update(); }
+
+// Skills tags
+function handleSkill(e) {
+  if(e.key==='Enter'||e.key===',') {
+    e.preventDefault();
+    const v = e.target.value.trim().replace(/,$/,'');
+    if(v && !state.skills.includes(v)) { state.skills.push(v); e.target.value=''; save(); renderSkills(); update(); }
+  }
+}
+function removeSkill(i) { state.skills.splice(i,1); save(); renderSkills(); update(); }
+function renderSkills() {
+  const tags = state.skills.map((s,i)=>`<span class="tag">${esc(s)}<button onclick="removeSkill(${i})">×</button></span>`).join('');
+  $('skills-tags').innerHTML = tags + '<input id="skills-input" placeholder="Type and press Enter..." onkeydown="handleSkill(event)">';
+}
+
+// Repeater: Projects
+function addProj(d={}) {
+  const id = ++idCounter;
+  state.projects.push({id,...d});
+  renderProjList(); update();
+}
+function removeProj(id) {
+  state.projects = state.projects.filter(e=>e.id!==id);
+  renderProjList(); update();
+}
+function renderProjList() {
+  $('proj-list').innerHTML = state.projects.map(e=>`
+    <div class="repeater-item">
+      <button class="remove-btn" onclick="removeProj(${e.id})">×</button>
+      <div class="form-row"><div><label>Project Name</label><input value="${esc(e.name||'')}" oninput="updProj(${e.id},'name',this.value)"></div><div><label>URL</label><input value="${esc(e.url||'')}" oninput="updProj(${e.id},'url',this.value)"></div></div>
+      <div class="form-row full"><label>Description</label><textarea rows="2" oninput="updProj(${e.id},'description',this.value)">${esc(e.description||'')}</textarea></div>
+      <div class="form-row full"><label>Tech Stack</label><input value="${esc(e.tech||'')}" placeholder="React, Node.js, PostgreSQL" oninput="updProj(${e.id},'tech',this.value)"></div>
+    </div>`).join('');
+}
+function updProj(id,k,v) { state.projects.find(e=>e.id===id)[k]=v; save(); update(); }
+
+// Repeater: Certifications
+function addCert(d={}) {
+  const id = ++idCounter;
+  state.certifications.push({id,...d});
+  renderCertList(); update();
+}
+function removeCert(id) {
+  state.certifications = state.certifications.filter(e=>e.id!==id);
+  renderCertList(); update();
+}
+function renderCertList() {
+  $('cert-list').innerHTML = state.certifications.map(e=>`
+    <div class="repeater-item">
+      <button class="remove-btn" onclick="removeCert(${e.id})">×</button>
+      <div class="form-row full"><label>Certification</label><input value="${esc(e.name||'')}" oninput="updCert(${e.id},'name',this.value)"></div>
+    </div>`).join('');
+}
+function updCert(id,k,v) { state.certifications.find(e=>e.id===id)[k]=v; save(); update(); }
+
+// Collect form fields
+function collectFields() {
+  state.name=$('f-name').value; state.title=$('f-title').value;
+  state.email=$('f-email').value; state.github=$('f-github').value;
+  state.linkedin=$('f-linkedin').value; state.website=$('f-website').value;
+  state.summary=$('f-summary').value;
+}
+
+// Render preview
+function update() {
+  collectFields();
+  const p = $('preview');
+  p.className = 'preview-scroll' + (state.template==='classic'?' preview-classic':'') + (state.template==='compact'?' preview-compact':'');
+
+  let contacts = [];
+  if(state.email) contacts.push(`<span>✉ ${esc(state.email)}</span>`);
+  if(state.github) contacts.push(`<a href="${esc(linkify(state.github,'github'))}" target="_blank">GitHub</a>`);
+  if(state.linkedin) contacts.push(`<a href="${esc(linkify(state.linkedin,'linkedin'))}" target="_blank">LinkedIn</a>`);
+  if(state.website) contacts.push(`<a href="${esc(state.website)}" target="_blank">Website</a>`);
+
+  let html = `<div style="--accent:${state.accent}">`;
+  html += `<div class="resume-header"><div class="resume-name">${esc(state.name)||'Your Name'}</div>`;
+  if(state.title) html += `<div class="resume-title-text">${esc(state.title)}</div>`;
+  if(contacts.length) html += `<div class="resume-contacts">${contacts.join('')}</div>`;
+  html += `</div>`;
+
+  // Classic: sidebar layout
+  if(state.template==='classic') {
+    html += `<div class="resume-body"><div class="resume-sidebar">`;
+    // Skills in sidebar
+    if(state.skills.length) {
+      html += `<div class="resume-section"><div class="resume-section-title">Skills</div><div class="resume-skills-list">${state.skills.map(s=>`<span class="resume-skill-tag">${esc(s)}</span>`).join('')}</div></div>`;
+    }
+    // Education in sidebar
+    if(state.education.length) {
+      html += `<div class="resume-section"><div class="resume-section-title">Education</div>`;
+      state.education.forEach(e => { html += `<div class="resume-entry"><div class="resume-entry-role">${esc(e.school||'')}</div><div style="font-size:.82rem;color:#555">${esc(e.degree||'')}</div><div class="resume-entry-date">${esc(e.dates||'')}</div></div>`; });
+      html += `</div>`;
+    }
+    // Certifications in sidebar
+    if(state.certifications.length) {
+      html += `<div class="resume-section"><div class="resume-section-title">Certifications</div>`;
+      state.certifications.forEach(c => { html += `<div class="resume-cert">• ${esc(c.name||'')}</div>`; });
+      html += `</div>`;
+    }
+    html += `</div><div>`; // end sidebar, start main
+  }
+
+  // Summary
+  if(state.summary) html += `<div class="resume-section"><div class="resume-section-title">Summary</div><div class="resume-summary">${esc(state.summary)}</div></div>`;
+
+  // Experience
+  if(state.experience.length) {
+    html += `<div class="resume-section"><div class="resume-section-title">Experience</div>`;
+    state.experience.forEach(e => {
+      html += `<div class="resume-entry"><div class="resume-entry-header"><div><span class="resume-entry-role">${esc(e.role||'')}</span> <span class="resume-entry-company">at ${esc(e.company||'')}</span></div><span class="resume-entry-date">${esc(e.startDate||'')} – ${esc(e.endDate||'')}</span></div>`;
+      if(e.description) html += `<div class="resume-entry-desc">${esc(e.description)}</div>`;
+      html += `</div>`;
+    });
+    html += `</div>`;
+  }
+
+  // Education (non-classic)
+  if(state.template!=='classic' && state.education.length) {
+    html += `<div class="resume-section"><div class="resume-section-title">Education</div>`;
+    state.education.forEach(e => {
+      html += `<div class="resume-entry"><div class="resume-entry-header"><span class="resume-entry-role">${esc(e.school||'')}</span><span class="resume-entry-date">${esc(e.dates||'')}</span></div><div style="font-size:.85rem;color:#555">${esc(e.degree||'')}</div></div>`;
+    });
+    html += `</div>`;
+  }
+
+  // Skills (non-classic)
+  if(state.template!=='classic' && state.skills.length) {
+    html += `<div class="resume-section"><div class="resume-section-title">Skills</div><div class="resume-skills-list">${state.skills.map(s=>`<span class="resume-skill-tag">${esc(s)}</span>`).join('')}</div></div>`;
+  }
+
+  // Projects
+  if(state.projects.length) {
+    html += `<div class="resume-section"><div class="resume-section-title">Projects</div>`;
+    state.projects.forEach(e => {
+      html += `<div class="resume-entry"><div class="resume-project-name">${esc(e.name||'')}${e.url?` <a href="${esc(e.url)}" target="_blank">↗</a>`:''}</div>`;
+      if(e.description) html += `<div class="resume-entry-desc">${esc(e.description)}</div>`;
+      if(e.tech) html += `<div class="resume-project-tech">${esc(e.tech)}</div>`;
+      html += `</div>`;
+    });
+    html += `</div>`;
+  }
+
+  // Certifications (non-classic)
+  if(state.template!=='classic' && state.certifications.length) {
+    html += `<div class="resume-section"><div class="resume-section-title">Certifications</div>`;
+    state.certifications.forEach(c => { html += `<div class="resume-cert">• ${esc(c.name||'')}</div>`; });
+    html += `</div>`;
+  }
+
+  if(state.template==='classic') html += `</div></div>`; // close main + body
+  html += `</div>`;
+  p.innerHTML = html;
+}
+
+// Save/Load
+function save() { localStorage.setItem('dev-resume-state', JSON.stringify(state)); }
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem('dev-resume-state'));
+    if(!s) return;
+    Object.assign(state, s);
+    $('f-name').value=state.name; $('f-title').value=state.title;
+    $('f-email').value=state.email; $('f-github').value=state.github;
+    $('f-linkedin').value=state.linkedin; $('f-website').value=state.website;
+    $('f-summary').value=state.summary;
+    idCounter = 0;
+    state.experience.forEach(e=>{e.id=++idCounter}); renderExpList();
+    state.education.forEach(e=>{e.id=++idCounter}); renderEduList();
+    state.projects.forEach(e=>{e.id=++idCounter}); renderProjList();
+    state.certifications.forEach(e=>{e.id=++idCounter}); renderCertList();
+    renderSkills();
+    if(state.accent) setColor(state.accent);
+    if(state.template) setTemplate(state.template);
+  } catch(e) {}
+}
+
+function exportJSON() {
+  collectFields();
+  const blob = new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='resume-data.json'; a.click();
+}
+function importJSON() { $('import-file').click(); }
+function handleImport(e) {
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = () => { localStorage.setItem('dev-resume-state',r.result); loadState(); update(); };
+  r.readAsText(f);
+  e.target.value='';
+}
+function clearAll() {
+  if(!confirm('Clear all resume data?')) return;
+  localStorage.removeItem('dev-resume-state');
+  location.reload();
+}
+
+// Print / Download
+function printPDF() { window.print(); }
+function downloadHTML() {
+  const preview = $('preview').innerHTML;
+  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(state.name||'Resume')}</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a1a;line-height:1.5;font-size:11px;max-width:8.5in;margin:0 auto;padding:.5in}
+.resume-header{text-align:center;margin-bottom:1rem;padding-bottom:.75rem;border-bottom:2px solid ${state.accent}}
+.resume-name{font-size:1.6rem;font-weight:700;color:#1a1a1a;margin-bottom:.15rem}
+.resume-title-text{font-size:1rem;color:${state.accent};margin-bottom:.5rem}
+.resume-contacts{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem 1rem;font-size:.85rem;color:#555}
+.resume-contacts a{color:${state.accent}}
+.resume-section{margin-bottom:.85rem}
+.resume-section-title{font-size:.95rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:${state.accent};border-bottom:1px solid #ddd;padding-bottom:.2rem;margin-bottom:.5rem}
+.resume-summary{font-size:.88rem;color:#333}
+.resume-entry{margin-bottom:.6rem}
+.resume-entry-header{display:flex;justify-content:space-between;align-items:baseline}
+.resume-entry-role{font-weight:600;color:#1a1a1a;font-size:.92rem}
+.resume-entry-company{font-weight:500;color:#333;font-size:.88rem}
+.resume-entry-date{font-size:.8rem;color:#777;white-space:nowrap}
+.resume-entry-desc{font-size:.84rem;color:#444;margin-top:.15rem}
+.resume-skills-list{display:flex;flex-wrap:wrap;gap:.35rem}
+.resume-skill-tag{background:${state.accent}1a;color:${state.accent};padding:.1rem .5rem;border-radius:3px;font-size:.8rem;font-weight:500}
+.resume-project-name{font-weight:600;color:#1a1a1a;font-size:.9rem}
+.resume-project-name a{color:${state.accent};font-weight:500}
+.resume-project-tech{font-size:.78rem;color:${state.accent};margin-top:.1rem}
+.resume-cert{font-size:.88rem;color:#333}
+${state.template==='classic'?'.resume-body{display:grid;grid-template-columns:180px 1fr;gap:1.25rem}.resume-sidebar .resume-section-title{font-size:.82rem}.resume-sidebar{font-size:.82rem}':''}
+${state.template==='compact'?'.resume-name{font-size:1.3rem}.resume-section{margin-bottom:.5rem}.resume-entry{margin-bottom:.35rem}':''}
+</style></head><body>${preview}</body></html>`;
+  const blob = new Blob([html],{type:'text/html'});
+  const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='resume.html'; a.click();
+}
+
+// Email
+function subscribeEmail() {
+  const email = $('email-input').value.trim();
+  if(!email || !email.includes('@')) return;
+  localStorage.setItem('dev-resume-email', email);
+  $('email-input').value = '';
+  alert('Thanks for subscribing!');
+}
+
+// Init
+loadState();
+update();
+</script>
+</body>
+</html>
